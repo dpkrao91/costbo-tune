@@ -1,0 +1,24 @@
+{
+  "dbms": "postgresql",
+  "version": "16.2",
+  "knobs": [
+    {"name": "shared_buffers",                    "low": 16384,    "high": 8388608, "log_scale": true,  "group": "memory",      "dynamic": false, "unit": "8kB-pages"},
+    {"name": "work_mem",                          "low": 64,       "high": 262144,  "log_scale": true,  "group": "memory",      "dynamic": true,  "unit": "kB"},
+    {"name": "maintenance_work_mem",              "low": 1024,     "high": 1048576, "log_scale": true,  "group": "memory",      "dynamic": true,  "unit": "kB"},
+    {"name": "effective_cache_size",              "low": 16384,    "high": 8388608, "log_scale": true,  "group": "memory",      "dynamic": true,  "unit": "8kB-pages"},
+    {"name": "wal_buffers",                       "low": -1,       "high": 65536,   "log_scale": false, "group": "io",          "dynamic": false, "unit": "8kB-pages"},
+    {"name": "checkpoint_completion_target",      "low": 0.1,      "high": 0.95,    "log_scale": false, "group": "io",          "dynamic": true,  "unit": "fraction"},
+    {"name": "max_wal_size",                      "low": 128,      "high": 16384,   "log_scale": true,  "group": "io",          "dynamic": true,  "unit": "MB"},
+    {"name": "min_wal_size",                      "low": 64,       "high": 4096,    "log_scale": true,  "group": "io",          "dynamic": true,  "unit": "MB"},
+    {"name": "checkpoint_timeout",                "low": 30,       "high": 3600,    "log_scale": true,  "group": "io",          "dynamic": true,  "unit": "seconds"},
+    {"name": "random_page_cost",                  "low": 1.0,      "high": 10.0,    "log_scale": false, "group": "io",          "dynamic": true,  "unit": "cost"},
+    {"name": "effective_io_concurrency",          "low": 1,        "high": 1000,    "log_scale": true,  "group": "io",          "dynamic": true,  "unit": "count"},
+    {"name": "max_worker_processes",              "low": 4,        "high": 64,      "log_scale": false, "group": "concurrency", "dynamic": false, "unit": "count"},
+    {"name": "max_parallel_workers",              "low": 0,        "high": 32,      "log_scale": false, "group": "concurrency", "dynamic": true,  "unit": "count"},
+    {"name": "max_parallel_workers_per_gather",   "low": 0,        "high": 16,      "log_scale": false, "group": "concurrency", "dynamic": true,  "unit": "count"},
+    {"name": "default_statistics_target",         "low": 10,       "high": 1000,    "log_scale": true,  "group": "memory",      "dynamic": true,  "unit": "count"},
+    {"name": "autovacuum_max_workers",            "low": 1,        "high": 16,      "log_scale": false, "group": "concurrency", "dynamic": false, "unit": "count"},
+    {"name": "autovacuum_naptime",                "low": 5,        "high": 300,     "log_scale": false, "group": "concurrency", "dynamic": true,  "unit": "seconds"},
+    {"name": "bgwriter_delay",                    "low": 10,       "high": 1000,    "log_scale": false, "group": "io",          "dynamic": true,  "unit": "ms"}
+  ]
+}

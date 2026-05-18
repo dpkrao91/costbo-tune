@@ -1,0 +1,21 @@
+numpy>=1.24
+pandas>=2.1
+scipy>=1.11
+scikit-learn>=1.4
+matplotlib>=3.8
+PyYAML>=6.0
+psutil>=5.9
+faiss-cpu>=1.7.4
+
+# Database connectors (optional; only needed for live tuning)
+pymysql>=1.1
+psycopg2-binary>=2.9
+
+# BO engine (optional; falls back to sklearn GP if unavailable)
+torch>=2.1
+botorch>=0.9
+gpytorch>=1.11
+
+# Dev / test
+pytest>=7.0
+pytest-cov>=4.0

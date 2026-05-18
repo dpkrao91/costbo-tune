@@ -1,0 +1,54 @@
+# =====================================================================
+# CostBO-Tune experiment configuration
+# =====================================================================
+# This file is consumed by `python -m costbo.run_experiment --config config.yaml`
+# Override any value via CLI flags or environment variables.
+
+database:
+  type: mysql              # one of: mysql | postgresql
+  host: localhost
+  port: 3306
+  user: root
+  password: ""             # PREFER reading from env var MYSQL_PASS
+  db_name: tpcc
+
+tuning:
+  workload: tpcc           # one of: tpcc | tpch | sysbench
+  budget_usd: 5.00         # hard stop when cumulative cost exceeds this
+  max_iterations: 200      # absolute iteration cap
+  beta: 0.5                # cost-pressure scalar in [0, 1]
+  n_init: 5                # initial LHS / warm-start seed count
+  warm_start_k: 5          # k-NN neighbours retrieved on cold start
+  n_candidates: 2000       # random candidates per acquisition optimisation
+  minimise: false          # true for latency-minimisation workloads
+  random_state: 0
+  log_path: runs/run.csv
+
+instance:
+  type: t3.medium          # AWS EC2 instance type (drives cost computation)
+  rate_per_hour: 0.0416    # USD; overrides INSTANCE_RATES lookup if set
+  vcpu_count: 2
+  memory_gb: 4
+
+cost_proxy:
+  model_path: cost_model/data/cost_proxy.pkl
+  training_data: cost_model/data/profile.csv
+  retrain: false           # set true to retrain from training_data
+
+warm_start:
+  enabled: true
+  db_path: warm_start/knowledge_base.db
+
+benchmarks:
+  tpcc:
+    warehouses: 10
+    threads: 32
+    duration_sec: 60
+  sysbench:
+    tables: 10
+    table_size: 100000
+    threads: 16
+    duration_sec: 60
+  tpch:
+    scale: 10
+    queries_dir: benchmarks/tpch_queries

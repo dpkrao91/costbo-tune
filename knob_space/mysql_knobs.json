@@ -1,0 +1,28 @@
+{
+  "dbms": "mysql",
+  "version": "8.0.36",
+  "knobs": [
+    {"name": "innodb_buffer_pool_size",       "low": 134217728,  "high": 8589934592, "log_scale": true,  "group": "memory",      "dynamic": true,  "unit": "bytes"},
+    {"name": "innodb_log_file_size",          "low": 67108864,   "high": 2147483648, "log_scale": true,  "group": "io",          "dynamic": false, "unit": "bytes"},
+    {"name": "innodb_log_buffer_size",        "low": 1048576,    "high": 268435456,  "log_scale": true,  "group": "io",          "dynamic": true,  "unit": "bytes"},
+    {"name": "innodb_flush_log_at_trx_commit","low": 0,          "high": 2,          "log_scale": false, "group": "io",          "dynamic": true,  "unit": "enum"},
+    {"name": "innodb_io_capacity",            "low": 100,        "high": 20000,      "log_scale": true,  "group": "io",          "dynamic": true,  "unit": "iops"},
+    {"name": "innodb_io_capacity_max",        "low": 200,        "high": 40000,      "log_scale": true,  "group": "io",          "dynamic": true,  "unit": "iops"},
+    {"name": "innodb_read_io_threads",        "low": 1,          "high": 64,         "log_scale": false, "group": "concurrency", "dynamic": false, "unit": "threads"},
+    {"name": "innodb_write_io_threads",       "low": 1,          "high": 64,         "log_scale": false, "group": "concurrency", "dynamic": false, "unit": "threads"},
+    {"name": "innodb_thread_concurrency",     "low": 0,          "high": 128,        "log_scale": false, "group": "concurrency", "dynamic": true,  "unit": "threads"},
+    {"name": "innodb_lru_scan_depth",         "low": 100,        "high": 4096,       "log_scale": true,  "group": "memory",      "dynamic": true,  "unit": "pages"},
+    {"name": "innodb_purge_threads",          "low": 1,          "high": 32,         "log_scale": false, "group": "concurrency", "dynamic": false, "unit": "threads"},
+    {"name": "innodb_change_buffer_max_size", "low": 0,          "high": 50,         "log_scale": false, "group": "memory",      "dynamic": true,  "unit": "percent"},
+    {"name": "innodb_buffer_pool_instances",  "low": 1,          "high": 64,         "log_scale": false, "group": "memory",      "dynamic": false, "unit": "count"},
+    {"name": "max_connections",               "low": 32,         "high": 2000,       "log_scale": true,  "group": "concurrency", "dynamic": true,  "unit": "count"},
+    {"name": "thread_cache_size",             "low": 0,          "high": 512,        "log_scale": false, "group": "memory",      "dynamic": true,  "unit": "count"},
+    {"name": "table_open_cache",              "low": 128,        "high": 16384,      "log_scale": true,  "group": "memory",      "dynamic": true,  "unit": "count"},
+    {"name": "tmp_table_size",                "low": 1048576,    "high": 268435456,  "log_scale": true,  "group": "memory",      "dynamic": true,  "unit": "bytes"},
+    {"name": "max_heap_table_size",           "low": 1048576,    "high": 268435456,  "log_scale": true,  "group": "memory",      "dynamic": true,  "unit": "bytes"},
+    {"name": "sort_buffer_size",              "low": 65536,      "high": 67108864,   "log_scale": true,  "group": "memory",      "dynamic": true,  "unit": "bytes"},
+    {"name": "join_buffer_size",              "low": 65536,      "high": 67108864,   "log_scale": true,  "group": "memory",      "dynamic": true,  "unit": "bytes"},
+    {"name": "read_rnd_buffer_size",          "low": 8192,       "high": 33554432,   "log_scale": true,  "group": "io",          "dynamic": true,  "unit": "bytes"},
+    {"name": "innodb_flush_method",           "low": 0,          "high": 3,          "log_scale": false, "group": "io",          "dynamic": false, "unit": "enum"}
+  ]
+}
